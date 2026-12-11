@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import logo from '../assets/logo.png';
+import { NAV_LINKS, SITE } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-300/80 bg-white/90 backdrop-blur-md">
+  <div class="mx-auto flex h-24 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <a href="/" class="flex items-center" aria-label={SITE.brandName}>
+      <img
+        src={logo.src}
+        alt="Aftab Web Dev Logo"
+        width={logo.width}
+        height={logo.height}
+        class="h-20 w-auto object-contain p-1.5"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+      {NAV_LINKS.map((link) => {
+        const isProjects = link.href === '/projects' && currentPath.startsWith('/projects');
+        const isContact = link.href === '/#contact';
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'text-sm transition-colors duration-150',
+              isContact
+                ? 'inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 font-semibold text-white shadow-sm hover:bg-[#0f172b]'
+                : isProjects
+                  ? 'font-semibold text-brand'
+                  : 'font-medium text-slate-600 hover:text-brand',
+            ]}
+          >
+            {isContact && <Icon name="mail" class="h-4 w-4" />}
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Toggle Menu"
+      aria-expanded="false"
+      class="inline-flex md:hidden items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+    >
+      <Icon id="icon-open" name="menu" class="h-5 w-5" />
+      <Icon id="icon-close" name="x" class="hidden h-5 w-5" />
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4"
+    aria-label="Mobile Navigation"
+  >
+    <div class="flex flex-col gap-3">
+      {NAV_LINKS.map((link) => {
+        const isProjects = link.href === '/projects' && currentPath.startsWith('/projects');
+        const isContact = link.href === '/#contact';
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'mobile-nav-link rounded-xl px-3 py-2 text-sm transition-colors',
+              isContact
+                ? 'mt-1 inline-flex items-center justify-center gap-2 bg-brand font-semibold text-white hover:bg-[#0f172b]'
+                : isProjects
+                  ? 'bg-brand-soft font-semibold text-brand'
+                  : 'font-medium text-slate-700 hover:bg-slate-50 hover:text-brand',
+            ]}
+          >
+            {isContact && <Icon name="mail" class="h-4 w-4" />}
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!btn || !menu || !iconOpen || !iconClose) return;
+    menu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  btn?.addEventListener('click', () => {
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach((el) => {
+    el.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

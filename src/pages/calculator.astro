@@ -1,0 +1,673 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import {
+  WEB_FACTOR,
+  PHASE1_CONFIG,
+  PAGE_OPTIONS,
+  PHASE2_CONFIG,
+  FUNCTIONALITY_OPTIONS,
+  MOBILE_OPT_CONFIG,
+  formatINR,
+} from '../data/calculator';
+
+const pricingConfig = {
+  homepageBasePrice: PHASE1_CONFIG.homepageBaseMultiplier * WEB_FACTOR,
+  homepageDesignRevPrice: PHASE1_CONFIG.designRevisionMultiplier * WEB_FACTOR,
+  homepageDevRevPrice: PHASE1_CONFIG.devRevisionMultiplier * WEB_FACTOR,
+  additionalPagePrice: PHASE2_CONFIG.additionalPageMultiplier * WEB_FACTOR,
+  additionalDesignRevPrice: PHASE2_CONFIG.additionalDesignRevMultiplier * WEB_FACTOR,
+  phase2DevRevPrice: PHASE2_CONFIG.devRevisionMultiplier * WEB_FACTOR,
+  mobileHomepageCharge: MOBILE_OPT_CONFIG.homepageMultiplier * WEB_FACTOR,
+  mobilePerPageCharge: MOBILE_OPT_CONFIG.perPageMultiplier * WEB_FACTOR,
+};
+---
+
+<BaseLayout
+  title="Project Price Calculator — Aftab Web Dev"
+  description="Interactive project scope and price estimation calculator."
+  noindex={true}
+>
+  <section class="relative border-b border-brand/20 bg-brand-soft py-12 sm:py-16">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(2,153,222,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(2,153,222,0.18) 1px, transparent 1px); background-size: 36px 36px; -webkit-mask-image: linear-gradient(to left, #000 20%, rgba(0,0,0,0.4) 55%, transparent 90%); mask-image: linear-gradient(to left, #000 20%, rgba(0,0,0,0.4) 55%, transparent 90%);"
+    ></div>
+    <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        Project Price <span class="text-brand">Calculator</span>
+      </h1>
+      <p class="mt-2 text-sm text-slate-600 sm:text-base">
+        Select your scope across the 3 phases to get an instant estimate.
+      </p>
+    </div>
+  </section>
+
+  <!-- Note: No overflow-hidden ancestor here so sticky right summary works reliably -->
+  <section class="bg-white py-10 pb-28 sm:py-14 lg:pb-20">
+    <div
+      id="calc-root"
+      data-pricing={JSON.stringify(pricingConfig)}
+      class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-12"
+    >
+      <!-- LEFT COLUMN: 3 PHASES -->
+      <div class="space-y-8 lg:col-span-7">
+        <!-- PHASE 1: Homepage Design & Development -->
+        <div class="rounded-2xl border border-brand/70 bg-white p-6 shadow-xs sm:p-8">
+          <div class="flex items-center justify-between border-b border-slate-300/80 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
+                01
+              </span>
+              <h2 class="text-lg font-bold text-slate-900 sm:text-xl">
+                Homepage Design &amp; Development
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-5">
+            <!-- Homepage Base Opt-in/Opt-out -->
+            <label class="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-brand/60 bg-brand-soft/45 px-4 py-3.5 transition-colors hover:border-brand">
+              <span class="flex items-center gap-3">
+                <input
+                  id="homepage-enabled"
+                  type="checkbox"
+                  checked
+                  class="h-4 w-4 rounded border-slate-300 text-brand accent-[#0299DE]"
+                />
+                <span>
+                  <span class="block text-sm font-semibold text-slate-900">
+                    Homepage Design &amp; Core Development
+                  </span>
+                  <span class="block text-xs text-slate-600">
+                    Includes initial custom design + Phase 1 development
+                  </span>
+                </span>
+              </span>
+              <span class="shrink-0 text-sm font-bold text-brand-navy">
+                {formatINR(pricingConfig.homepageBasePrice)}
+              </span>
+            </label>
+
+            <!-- Homepage Design Revisions (Optional) -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">
+                  Design Revisions <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                </div>
+                <div class="text-xs text-slate-500">
+                  {formatINR(pricingConfig.homepageDesignRevPrice)} per revision · set 0 to opt out
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-target="hp-design-revs"
+                  data-step-delta="-1"
+                  aria-label="Decrease homepage design revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <input
+                  id="hp-design-revs"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="0"
+                  class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-step-target="hp-design-revs"
+                  data-step-delta="1"
+                  aria-label="Increase homepage design revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Homepage Development Revisions (Optional) -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">
+                  Development Revisions <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                </div>
+                <div class="text-xs text-slate-500">
+                  {formatINR(pricingConfig.homepageDevRevPrice)} per revision · set 0 to opt out
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-target="hp-dev-revs"
+                  data-step-delta="-1"
+                  aria-label="Decrease homepage development revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <input
+                  id="hp-dev-revs"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="0"
+                  class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-step-target="hp-dev-revs"
+                  data-step-delta="1"
+                  aria-label="Increase homepage development revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 2: Pages Selection & Revisions -->
+        <div class="rounded-2xl border border-brand/70 bg-white p-6 shadow-xs sm:p-8">
+          <div class="flex items-center justify-between border-b border-slate-300/80 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
+                02
+              </span>
+              <h2 class="text-lg font-bold text-slate-900 sm:text-xl">
+                Pages &amp; Revisions
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {PAGE_OPTIONS.map((page) => {
+              const price = page.multiplier * WEB_FACTOR;
+              return (
+                <label class="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-slate-300 px-3.5 py-2.5 transition-colors hover:border-brand hover:bg-brand-soft/30">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <input
+                      type="checkbox"
+                      class="page-checkbox h-4 w-4 shrink-0 rounded border-slate-300 text-brand accent-[#0299DE]"
+                      data-label={page.label}
+                      data-price={price}
+                    />
+                    <span class="truncate text-xs font-medium text-slate-800 sm:text-sm">
+                      {page.label}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-xs font-semibold text-brand-navy">
+                    {formatINR(price)}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+
+          <div class="mt-6 space-y-4 border-t border-slate-300/80 pt-5">
+            <!-- Additional Pages -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">Additional Pages</div>
+                <div class="text-xs text-slate-500">
+                  {formatINR(pricingConfig.additionalPagePrice)} per extra custom page
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-target="additional-pages"
+                  data-step-delta="-1"
+                  aria-label="Decrease additional pages"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <input
+                  id="additional-pages"
+                  type="number"
+                  min="0"
+                  max="50"
+                  value="0"
+                  class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-step-target="additional-pages"
+                  data-step-delta="1"
+                  aria-label="Increase additional pages"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Additional Design Revisions (Optional) -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">
+                  Design Revisions <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                </div>
+                <div class="text-xs text-slate-500">
+                  {formatINR(pricingConfig.additionalDesignRevPrice)} &times; <span id="p2-rev-pages">0</span> Phase 2 pages &times; revisions
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-target="p2-design-revs"
+                  data-step-delta="-1"
+                  aria-label="Decrease design revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <input
+                  id="p2-design-revs"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="0"
+                  class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-step-target="p2-design-revs"
+                  data-step-delta="1"
+                  aria-label="Increase design revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Development Revisions -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">
+                  Development Revisions <span class="text-xs font-normal text-slate-500">(Optional)</span>
+                </div>
+                <div class="text-xs text-slate-500">
+                  {formatINR(pricingConfig.phase2DevRevPrice)} &times; <span id="p2-dev-rev-pages">0</span> Phase 2 pages &times; revisions
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-target="p2-dev-revs"
+                  data-step-delta="-1"
+                  aria-label="Decrease development revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <input
+                  id="p2-dev-revs"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="0"
+                  class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-step-target="p2-dev-revs"
+                  data-step-delta="1"
+                  aria-label="Increase development revisions"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 3: Functionalities & Auto-Additions -->
+        <div class="rounded-2xl border border-brand/70 bg-white p-6 shadow-xs sm:p-8">
+          <div class="flex items-center justify-between border-b border-slate-300/80 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
+                03
+              </span>
+              <h2 class="text-lg font-bold text-slate-900 sm:text-xl">
+                Functionalities &amp; Auto-Additions
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {FUNCTIONALITY_OPTIONS.map((fn) => {
+              const price = fn.multiplier * WEB_FACTOR;
+              return (
+                <label class="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-slate-300 px-3.5 py-2.5 transition-colors hover:border-brand hover:bg-brand-soft/30">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <input
+                      type="checkbox"
+                      class="fn-checkbox h-4 w-4 shrink-0 rounded border-slate-300 text-brand accent-[#0299DE]"
+                      data-label={fn.label}
+                      data-price={price}
+                    />
+                    <span class="truncate text-xs font-medium text-slate-800 sm:text-sm">
+                      {fn.label}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-xs font-semibold text-brand-navy">
+                    {formatINR(price)}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+
+          <!-- Auto-Addition: Mobile Optimisation -->
+          <div class="mt-6 rounded-xl border border-brand/60 bg-brand-soft/60 px-4 py-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                  <span>Mobile Optimisation</span>
+                  <span class="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                    Auto
+                  </span>
+                </div>
+                <p class="mt-0.5 text-xs text-slate-600">
+                  {formatINR(pricingConfig.mobileHomepageCharge)} Homepage + {formatINR(pricingConfig.mobilePerPageCharge)} per other page (<span id="auto-page-count">1</span> active)
+                </p>
+              </div>
+              <span id="auto-mobile-inline" class="shrink-0 text-sm font-bold text-brand-navy">
+                {formatINR(pricingConfig.mobileHomepageCharge)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY DYNAMIC ESTIMATE -->
+      <aside id="estimate-summary" class="lg:col-span-5">
+        <div
+          id="estimate-card"
+          class="calc-sticky relative overflow-hidden rounded-3xl border border-brand-navy/15 bg-brand p-6 text-white shadow-lg sm:p-8"
+          style="background: radial-gradient(circle at 12% 12%, rgba(255,255,255,0.18) 0%, transparent 42%), linear-gradient(135deg, #02AEEC 0%, #0299DE 55%, #0284C7 100%);"
+        >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0"
+            style="background-image: linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 45%, transparent 100%);"
+          ></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 border-b border-white/20 pb-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-white/80">
+                  Dynamic Estimate
+                </p>
+                <h2 class="mt-1 text-xl font-bold text-white">Project Breakdown</h2>
+              </div>
+              <span
+                id="summary-pages-badge"
+                class="rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-semibold text-white"
+              >
+                1 Page
+              </span>
+            </div>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-white/85">Phase 1 · Homepage</dt>
+                <dd id="summary-phase1" class="font-semibold text-white">
+                  {formatINR(pricingConfig.homepageBasePrice)}
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-white/85">Phase 2 · Pages &amp; Revisions</dt>
+                <dd id="summary-phase2" class="font-semibold text-white">₹0</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-white/85">Phase 3 · Functionalities &amp; Mobile</dt>
+                <dd id="summary-phase3" class="font-semibold text-white">
+                  {formatINR(pricingConfig.mobileHomepageCharge)}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 border-t border-white/25 pt-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-white/85">
+                  Total Estimate
+                </span>
+                <span id="summary-total" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  {formatINR(pricingConfig.homepageBasePrice + pricingConfig.mobileHomepageCharge)}
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button
+                id="copy-estimate-btn"
+                type="button"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-navy transition-all hover:bg-[#0f172b] hover:text-white cursor-pointer"
+              >
+                Copy Estimate
+                <Icon name="arrow-right" class="h-4 w-4" />
+              </button>
+              <button
+                id="reset-calc-btn"
+                type="button"
+                class="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-[#0f172b] hover:bg-[#0f172b] cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+            <p id="copy-status" class="mt-3 text-center text-xs font-semibold text-white/95" aria-live="polite"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Mobile Sticky Bottom Total Bar -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800 bg-[#0f172b] px-5 py-3 text-white shadow-lg lg:hidden">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4">
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Total Estimate
+        </div>
+        <div id="mobile-sticky-total" class="text-lg font-bold text-white">
+          {formatINR(pricingConfig.homepageBasePrice + pricingConfig.mobileHomepageCharge)}
+        </div>
+      </div>
+      <a
+        href="#estimate-summary"
+        class="rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-bright"
+      >
+        View Breakdown
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  interface PricingConfig {
+    homepageBasePrice: number;
+    homepageDesignRevPrice: number;
+    homepageDevRevPrice: number;
+    additionalPagePrice: number;
+    additionalDesignRevPrice: number;
+    phase2DevRevPrice: number;
+    mobileHomepageCharge: number;
+    mobilePerPageCharge: number;
+  }
+
+  const root = document.getElementById('calc-root');
+  const pricing: PricingConfig = JSON.parse(root?.dataset.pricing ?? '{}');
+
+  const homepageEnabled = document.getElementById('homepage-enabled') as HTMLInputElement | null;
+  const hpDesignRevs = document.getElementById('hp-design-revs') as HTMLInputElement | null;
+  const hpDevRevs = document.getElementById('hp-dev-revs') as HTMLInputElement | null;
+
+  const pageCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.page-checkbox'));
+  const additionalPagesInput = document.getElementById('additional-pages') as HTMLInputElement | null;
+  const p2DesignRevs = document.getElementById('p2-design-revs') as HTMLInputElement | null;
+  const p2DevRevs = document.getElementById('p2-dev-revs') as HTMLInputElement | null;
+
+  const fnCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.fn-checkbox'));
+
+  const summaryPagesBadge = document.getElementById('summary-pages-badge');
+  const summaryPhase1 = document.getElementById('summary-phase1');
+  const summaryPhase2 = document.getElementById('summary-phase2');
+  const summaryPhase3 = document.getElementById('summary-phase3');
+  const summaryTotal = document.getElementById('summary-total');
+  const mobileStickyTotal = document.getElementById('mobile-sticky-total');
+  const autoPageCount = document.getElementById('auto-page-count');
+  const p2RevPages = document.getElementById('p2-rev-pages');
+  const p2DevRevPages = document.getElementById('p2-dev-rev-pages');
+  const autoMobileInline = document.getElementById('auto-mobile-inline');
+
+  const copyBtn = document.getElementById('copy-estimate-btn');
+  const resetBtn = document.getElementById('reset-calc-btn');
+  const copyStatus = document.getElementById('copy-status');
+
+  function formatINR(amount: number): string {
+    return `₹${amount.toLocaleString('en-IN')}`;
+  }
+
+  function clampInt(input: HTMLInputElement | null, min: number, max: number): number {
+    if (!input) return min;
+    const raw = parseInt(input.value, 10);
+    const val = Number.isNaN(raw) ? min : Math.min(max, Math.max(min, raw));
+    input.value = String(val);
+    return val;
+  }
+
+  function calculate() {
+    const hasHomepage = homepageEnabled?.checked ?? false;
+    const hpDesignRevCount = clampInt(hpDesignRevs, 0, 20);
+    const hpDevRevCount = clampInt(hpDevRevs, 0, 20);
+
+    const phase1Total =
+      (hasHomepage ? pricing.homepageBasePrice : 0) +
+      hpDesignRevCount * pricing.homepageDesignRevPrice +
+      hpDevRevCount * pricing.homepageDevRevPrice;
+
+    let selectedPageCount = 0;
+    let selectedPagesPrice = 0;
+    pageCheckboxes.forEach((cb) => {
+      if (cb.checked) {
+        selectedPageCount += 1;
+        selectedPagesPrice += Number(cb.dataset.price ?? 0);
+      }
+    });
+
+    const additionalPageCount = clampInt(additionalPagesInput, 0, 50);
+    const phase2PageCount = selectedPageCount + additionalPageCount;
+    const p2DesignRevCount = clampInt(p2DesignRevs, 0, 20);
+    const p2DevRevCount = clampInt(p2DevRevs, 0, 20);
+
+    const phase2Total =
+      selectedPagesPrice +
+      additionalPageCount * pricing.additionalPagePrice +
+      phase2PageCount * p2DesignRevCount * pricing.additionalDesignRevPrice +
+      phase2PageCount * p2DevRevCount * pricing.phase2DevRevPrice;
+
+    let functionalitiesTotal = 0;
+    fnCheckboxes.forEach((cb) => {
+      if (cb.checked) {
+        functionalitiesTotal += Number(cb.dataset.price ?? 0);
+      }
+    });
+
+    const totalPages = (hasHomepage ? 1 : 0) + phase2PageCount;
+    const mobileCharge =
+      (hasHomepage ? pricing.mobileHomepageCharge : 0) +
+      phase2PageCount * pricing.mobilePerPageCharge;
+
+    const phase3Total = functionalitiesTotal + mobileCharge;
+    const grandTotal = phase1Total + phase2Total + phase3Total;
+
+    if (summaryPagesBadge) {
+      summaryPagesBadge.textContent = `${totalPages} ${totalPages === 1 ? 'Page' : 'Pages'}`;
+    }
+    if (autoPageCount) autoPageCount.textContent = String(totalPages);
+    if (p2RevPages) p2RevPages.textContent = String(phase2PageCount);
+    if (p2DevRevPages) p2DevRevPages.textContent = String(phase2PageCount);
+    if (autoMobileInline) autoMobileInline.textContent = formatINR(mobileCharge);
+
+    if (summaryPhase1) summaryPhase1.textContent = formatINR(phase1Total);
+    if (summaryPhase2) summaryPhase2.textContent = formatINR(phase2Total);
+    if (summaryPhase3) summaryPhase3.textContent = formatINR(phase3Total);
+    if (summaryTotal) summaryTotal.textContent = formatINR(grandTotal);
+    if (mobileStickyTotal) mobileStickyTotal.textContent = formatINR(grandTotal);
+
+    return { totalPages, phase1Total, phase2Total, phase3Total, mobileCharge, grandTotal };
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.step-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.stepTarget;
+      const delta = Number(btn.dataset.stepDelta ?? 0);
+      const input = targetId ? (document.getElementById(targetId) as HTMLInputElement | null) : null;
+      if (!input) return;
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 99);
+      const next = Math.min(max, Math.max(min, (parseInt(input.value, 10) || min) + delta));
+      input.value = String(next);
+      calculate();
+    });
+  });
+
+  [homepageEnabled, hpDesignRevs, hpDevRevs, additionalPagesInput, p2DesignRevs, p2DevRevs].forEach(
+    (el) => el?.addEventListener('change', calculate)
+  );
+  document.querySelectorAll('.calc-number').forEach((el) => {
+    el.addEventListener('input', calculate);
+  });
+  [...pageCheckboxes, ...fnCheckboxes].forEach((cb) => {
+    cb.addEventListener('change', calculate);
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const res = calculate();
+    const selectedPages = pageCheckboxes.filter((c) => c.checked).map((c) => c.dataset.label);
+    const selectedFns = fnCheckboxes.filter((c) => c.checked).map((c) => c.dataset.label);
+
+    const lines = [
+      'Aftab Web Dev — Project Estimate',
+      `Total Pages: ${res.totalPages}`,
+      `Phase 1 (Homepage): ${formatINR(res.phase1Total)}`,
+      `Phase 2 (Pages & Revisions): ${formatINR(res.phase2Total)}${selectedPages.length ? ` [${selectedPages.join(', ')}]` : ''}`,
+      `Phase 3 (Functionalities & Mobile): ${formatINR(res.phase3Total)} [Mobile Opt: ${formatINR(res.mobileCharge)}${selectedFns.length ? `, ${selectedFns.join(', ')}` : ''}]`,
+      `Total Estimate: ${formatINR(res.grandTotal)}`,
+    ];
+
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      if (copyStatus) {
+        copyStatus.textContent = 'Estimate copied to clipboard!';
+        setTimeout(() => {
+          copyStatus.textContent = '';
+        }, 2200);
+      }
+    } catch {}
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (homepageEnabled) homepageEnabled.checked = true;
+    if (hpDesignRevs) hpDesignRevs.value = '0';
+    if (hpDevRevs) hpDevRevs.value = '0';
+    if (additionalPagesInput) additionalPagesInput.value = '0';
+    if (p2DesignRevs) p2DesignRevs.value = '0';
+    if (p2DevRevs) p2DevRevs.value = '0';
+    pageCheckboxes.forEach((cb) => (cb.checked = false));
+    fnCheckboxes.forEach((cb) => (cb.checked = false));
+    calculate();
+  });
+
+  calculate();
+</script>

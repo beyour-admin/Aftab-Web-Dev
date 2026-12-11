@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand: #0299DE;
+  --color-brand-bright: #02AEEC;
+  --color-brand-navy: #063F74;
+  --color-brand-soft: #E6F6FD;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #0299de;
+    color: #ffffff;
+  }
+}
+
+/* Hover Auto-Scroll Showcase Container */
+.project-viewport {
+  overflow: hidden;
+  position: relative;
+  background-color: #f8fafc;
+}
+
+.project-scroll-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(0);
+  transition:
+    transform var(--scroll-duration, 4.5s) cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 0.3s ease;
+}
+
+.project-card:hover .project-scroll-img,
+.project-card:focus-within .project-scroll-img,
+.project-card[data-scrolling="true"] .project-scroll-img {
+  will-change: transform;
+  transform: translateY(var(--scroll-y, 0px));
+  transition-timing-function: linear, ease;
+}
+
+.project-card:not(:hover):not(:focus-within):not([data-scrolling="true"]) .project-scroll-img {
+  transition-duration: 0.7s, 0.3s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .project-scroll-img {
+    transition: none;
+  }
+}
+
+/* Uniform Primary-Blue Service Icon Hover Animations */
+.anim-globe,
+.anim-bag,
+.anim-phone,
+.anim-layer-top,
+.anim-layer-mid,
+.anim-layer-bot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-service-card:hover .anim-globe {
+  transform: rotate(30deg) scale(1.06);
+}
+
+@keyframes bagSwing {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(-10deg) translateY(-2px); }
+  65% { transform: rotate(7deg) translateY(-1px); }
+}
+
+.bento-service-card:hover .anim-bag {
+  animation: bagSwing 0.55s ease-in-out;
+}
+
+.bento-service-card:hover .anim-layer-top {
+  transform: translateY(-2.5px);
+}
+.bento-service-card:hover .anim-layer-mid {
+  transform: translateY(0);
+}
+.bento-service-card:hover .anim-layer-bot {
+  transform: translateY(2px);
+}
+
+@keyframes phoneTap {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-7deg) scale(1.05); }
+  60% { transform: rotate(5deg) scale(1.05); }
+}
+
+.bento-service-card:hover .anim-phone {
+  animation: phoneTap 0.5s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-service-card:hover .anim-globe,
+  .bento-service-card:hover .anim-bag,
+  .bento-service-card:hover .anim-layer-top,
+  .bento-service-card:hover .anim-layer-bot,
+  .bento-service-card:hover .anim-phone {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .calc-sticky {
+    position: sticky;
+    top: 7.5rem;
+  }
+}

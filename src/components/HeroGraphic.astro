@@ -1,0 +1,190 @@
+---
+// Minimalist custom vector UI-wireframe & performance graphic
+---
+
+<div class="group relative mx-auto w-full max-w-[460px] select-none" aria-hidden="true">
+  <svg
+    viewBox="0 0 480 380"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="h-auto w-full drop-shadow-sm"
+  >
+    <defs>
+      <pattern id="hero-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.25" fill="#0299DE" fill-opacity="0.18" />
+      </pattern>
+      <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#02AEEC" />
+        <stop offset="100%" stop-color="#0299DE" />
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle Blueprint Dot Grid -->
+    <rect x="24" y="16" width="432" height="336" rx="24" fill="url(#hero-grid)" />
+
+    <!-- Main Desktop Browser Frame -->
+    <g>
+      <rect
+        x="24"
+        y="36"
+        width="372"
+        height="278"
+        rx="16"
+        fill="#FFFFFF"
+        stroke="#0299DE"
+        stroke-opacity="0.45"
+        stroke-width="1.5"
+      />
+
+      <!-- Browser Top Bar -->
+      <path
+        d="M24 52C24 43.1634 31.1634 36 40 36H380C388.837 36 396 43.1634 396 52V70H24V52Z"
+        fill="#F8FAFC"
+      />
+      <line x1="24" y1="70" x2="396" y2="70" stroke="#E2E8F0" stroke-width="1.25" />
+
+      <!-- Traffic Lights -->
+      <circle cx="46" cy="53" r="4" fill="#0299DE" />
+      <circle cx="60" cy="53" r="4" fill="#02AEEC" fill-opacity="0.65" />
+      <circle cx="74" cy="53" r="4" fill="#063F74" fill-opacity="0.35" />
+
+      <!-- URL Bar -->
+      <rect x="104" y="45" width="168" height="16" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="116" y="51" width="64" height="4" rx="2" fill="#063F74" fill-opacity="0.35" />
+
+      <!-- Wireframe Hero Block Inside Browser -->
+      <rect x="44" y="88" width="150" height="10" rx="5" fill="#0F172B" />
+      <rect x="44" y="106" width="118" height="10" rx="5" fill="#0299DE" />
+      <rect x="44" y="126" width="164" height="6" rx="3" fill="#94A3B8" fill-opacity="0.5" />
+      <rect x="44" y="138" width="132" height="6" rx="3" fill="#94A3B8" fill-opacity="0.4" />
+
+      <!-- Wireframe Buttons -->
+      <rect x="44" y="156" width="64" height="20" rx="6" fill="url(#brand-grad)" />
+      <rect x="116" y="156" width="56" height="20" rx="6" fill="#FFFFFF" stroke="#0299DE" stroke-width="1.25" />
+
+      <!-- Right Preview Block Inside Browser -->
+      <rect x="230" y="88" width="146" height="88" rx="10" fill="#E6F6FD" stroke="#0299DE" stroke-opacity="0.25" />
+      <path
+        d="M248 154L276 124L298 142L324 114L358 154H248Z"
+        fill="#0299DE"
+        fill-opacity="0.25"
+      />
+      <circle cx="272" cy="112" r="8" fill="#02AEEC" fill-opacity="0.65" />
+
+      <!-- 3-Column Feature Cards Skeleton -->
+      <rect x="44" y="198" width="102" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+      <rect x="56" y="212" width="22" height="22" rx="6" fill="#0299DE" fill-opacity="0.15" />
+      <rect x="61" y="217" width="12" height="12" rx="3" fill="#0299DE" />
+      <rect x="56" y="244" width="64" height="6" rx="3" fill="#0F172B" fill-opacity="0.75" />
+      <rect x="56" y="258" width="76" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.55" />
+      <rect x="56" y="269" width="54" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.4" />
+
+      <rect x="159" y="198" width="102" height="92" rx="10" fill="#0299DE" />
+      <rect x="171" y="212" width="22" height="22" rx="6" fill="#FFFFFF" />
+      <rect x="176" y="217" width="12" height="12" rx="3" fill="#0299DE" />
+      <rect x="171" y="244" width="64" height="6" rx="3" fill="#FFFFFF" />
+      <rect x="171" y="258" width="76" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.75" />
+      <rect x="171" y="269" width="54" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.6" />
+
+      <rect x="274" y="198" width="102" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+      <rect x="286" y="212" width="22" height="22" rx="6" fill="#0299DE" fill-opacity="0.15" />
+      <rect x="291" y="217" width="12" height="12" rx="3" fill="#0299DE" />
+      <rect x="286" y="244" width="64" height="6" rx="3" fill="#0F172B" fill-opacity="0.75" />
+      <rect x="286" y="258" width="76" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.55" />
+      <rect x="286" y="269" width="54" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.4" />
+    </g>
+
+    <!-- Floating Performance Score Badge (Top-Right) -->
+    <g class="transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none">
+      <rect
+        x="348"
+        y="12"
+        width="108"
+        height="88"
+        rx="16"
+        fill="#FFFFFF"
+        stroke="#0299DE"
+        stroke-opacity="0.45"
+        stroke-width="1.5"
+      />
+      <circle cx="402" cy="48" r="21" stroke="#E6F6FD" stroke-width="5" />
+      <circle
+        cx="402"
+        cy="48"
+        r="21"
+        stroke="#0299DE"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-dasharray="128 132"
+        transform="rotate(-90 402 48)"
+      />
+      <text
+        x="402"
+        y="53"
+        text-anchor="middle"
+        fill="#063F74"
+        font-size="14"
+        font-weight="700"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+      >
+        99
+      </text>
+      <text
+        x="402"
+        y="86"
+        text-anchor="middle"
+        fill="#475569"
+        font-size="9"
+        font-weight="700"
+        letter-spacing="1.2"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+      >
+        SPEED
+      </text>
+    </g>
+
+    <!-- Overlapping Mobile App Wireframe (Bottom-Right) -->
+    <g class="transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none">
+      <rect
+        x="336"
+        y="164"
+        width="120"
+        height="198"
+        rx="20"
+        fill="#0F172B"
+      />
+      <rect
+        x="343"
+        y="171"
+        width="106"
+        height="184"
+        rx="14"
+        fill="#FFFFFF"
+      />
+      <!-- Notch -->
+      <rect x="378" y="177" width="36" height="5" rx="2.5" fill="#0F172B" />
+
+      <!-- Mobile Header Card -->
+      <rect x="353" y="192" width="86" height="44" rx="8" fill="url(#brand-grad)" />
+      <rect x="361" y="202" width="44" height="5" rx="2.5" fill="#FFFFFF" />
+      <rect x="361" y="213" width="64" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.75" />
+      <rect x="361" y="222" width="36" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.6" />
+
+      <!-- Mobile Content Rows -->
+      <rect x="353" y="246" width="40" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+      <circle cx="373" cy="262" r="7" fill="#E6F6FD" />
+      <rect x="361" y="276" width="24" height="4" rx="2" fill="#063F74" fill-opacity="0.45" />
+
+      <rect x="399" y="246" width="40" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+      <circle cx="419" cy="262" r="7" fill="#E6F6FD" />
+      <rect x="407" y="276" width="24" height="4" rx="2" fill="#063F74" fill-opacity="0.45" />
+
+      <!-- Mobile Bottom CTA -->
+      <rect x="353" y="302" width="86" height="22" rx="7" fill="#0F172B" />
+      <rect x="376" y="311" width="40" height="4" rx="2" fill="#FFFFFF" />
+
+      <!-- Home Indicator -->
+      <rect x="378" y="343" width="36" height="3.5" rx="1.75" fill="#CBD5E1" />
+    </g>
+  </svg>
+</div>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { ALL_PROJECTS, PROJECT_CATEGORIES } from '../data/projects';
+
+const PAGE_SIZE = 6;
+---
+
+<BaseLayout
+  title="Projects — Aftab Web Dev"
+  description="Browse custom websites, e-commerce stores, and web applications built by Aftab Web Dev."
+>
+  <!-- Fixed Static Portfolio Backdrop (stays stationary on scroll) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-brand"
+  >
+    <div
+      class="absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,0.55) 18%, transparent 35%, transparent 65%, rgba(0,0,0,0.55) 82%, #000 100%); mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,0.55) 18%, transparent 35%, transparent 65%, rgba(0,0,0,0.55) 82%, #000 100%);"
+    ></div>
+    <div class="absolute -top-28 right-0 h-96 w-96 rounded-full bg-brand-bright/45 blur-3xl"></div>
+    <div class="absolute -bottom-28 -left-16 h-96 w-96 rounded-full bg-brand-navy/45 blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10">
+    <section class="pt-14 pb-6 sm:pt-16 sm:pb-8">
+      <div class="mx-auto max-w-6xl px-5 text-center sm:px-8">
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Portfolio
+        </h1>
+
+        <!-- Category Filters -->
+        <div class="mt-6 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filter projects by category">
+          {PROJECT_CATEGORIES.map((category, idx) => (
+            <button
+              type="button"
+              data-filter={category}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'filter-btn rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
+                idx === 0
+                  ? 'border-[#0f172b] bg-[#0f172b] text-white'
+                  : 'border-white bg-white text-brand-navy hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white',
+              ]}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-6 pb-16 sm:pt-8 sm:pb-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div id="projects-grid" class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {ALL_PROJECTS.map((project, index) => (
+            <ProjectCard
+              project={project}
+              priority={index < 2}
+              defer={index >= PAGE_SIZE}
+              hidden={index >= PAGE_SIZE}
+            />
+          ))}
+        </div>
+
+        <div id="load-more-wrap" class="mt-12 flex justify-center">
+          <button
+            id="load-more-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-xl border-2 border-white bg-white px-7 py-3 text-sm font-semibold text-brand-navy shadow-sm transition-all hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+          >
+            Load More
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const PAGE_SIZE = 6;
+  let activeCategory = 'All';
+  let visibleLimit = PAGE_SIZE;
+
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+  const loadMoreWrap = document.getElementById('load-more-wrap');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+
+  function revealImage(card: HTMLElement) {
+    const img = card.querySelector<HTMLImageElement>('img.project-scroll-img');
+    if (!img) return;
+    const deferredSrc = img.dataset.src;
+    if (deferredSrc && !img.getAttribute('src')) {
+      img.src = deferredSrc;
+      img.removeAttribute('data-src');
+    }
+  }
+
+  function renderGrid() {
+    let matchedCount = 0;
+
+    cards.forEach((card) => {
+      const matches = activeCategory === 'All' || card.dataset.category === activeCategory;
+      if (!matches) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      matchedCount += 1;
+      const shouldShow = matchedCount <= visibleLimit;
+      card.classList.toggle('hidden', !shouldShow);
+
+      if (shouldShow) {
+        revealImage(card);
+      }
+    });
+
+    if (loadMoreWrap) {
+      loadMoreWrap.classList.toggle('hidden', visibleLimit >= matchedCount);
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.filter ?? 'All';
+      visibleLimit = PAGE_SIZE;
+
+      filterBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', String(isActive));
+        b.className = isActive
+          ? 'filter-btn rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer border-[#0f172b] bg-[#0f172b] text-white'
+          : 'filter-btn rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer border-white bg-white text-brand-navy hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white';
+      });
+
+      renderGrid();
+    });
+  });
+
+  loadMoreBtn?.addEventListener('click', () => {
+    visibleLimit += PAGE_SIZE;
+    renderGrid();
+  });
+
+  // Tap-to-scroll support on touch devices
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      if (window.matchMedia('(hover: none)').matches) {
+        const active = card.getAttribute('data-scrolling') === 'true';
+        cards.forEach((c) => c.removeAttribute('data-scrolling'));
+        if (!active) card.setAttribute('data-scrolling', 'true');
+      }
+    });
+  });
+
+  // Ensure initial state is synced
+  renderGrid();
+</script>

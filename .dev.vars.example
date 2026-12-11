@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars for local Astro / Wrangler testing.
+# Never commit .dev.vars or real API keys to git.
+BREVO_API_KEY=your-brevo-v3-api-key
+BREVO_FROM_EMAIL=noreply@yourdomain.com
+BREVO_FROM_NAME=Aftab Web Dev
+BREVO_TO_EMAIL=aftabwebdeveloper@gmail.com

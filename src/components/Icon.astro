@@ -1,0 +1,120 @@
+---
+interface Props {
+  name:
+    | 'menu'
+    | 'x'
+    | 'arrow-right'
+    | 'arrow-left'
+    | 'globe'
+    | 'shopping-bag'
+    | 'layers'
+    | 'smartphone'
+    | 'mail'
+    | 'map-pin'
+    | 'check-circle'
+    | 'instagram'
+    | 'linkedin';
+  class?: string;
+  id?: string;
+}
+
+const { name, class: className = 'h-5 w-5', id } = Astro.props;
+---
+
+<svg
+  id={id}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={`overflow-visible ${className}`}
+  aria-hidden="true"
+>
+  {name === 'menu' && (
+    <>
+      <line x1="4" x2="20" y1="12" y2="12" />
+      <line x1="4" x2="20" y1="6" y2="6" />
+      <line x1="4" x2="20" y1="18" y2="18" />
+    </>
+  )}
+  {name === 'x' && (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  )}
+  {name === 'arrow-right' && (
+    <>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </>
+  )}
+  {name === 'arrow-left' && (
+    <>
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
+    </>
+  )}
+  {name === 'globe' && (
+    <g class="anim-globe">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </g>
+  )}
+  {name === 'shopping-bag' && (
+    <g class="anim-bag">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </g>
+  )}
+  {name === 'layers' && (
+    <g class="anim-layers">
+      <path class="anim-layer-top" d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+      <path class="anim-layer-mid" d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+      <path class="anim-layer-bot" d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+    </g>
+  )}
+  {name === 'smartphone' && (
+    <g class="anim-phone">
+      <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+      <path class="anim-phone-dot" d="M12 18h.01" />
+    </g>
+  )}
+  {name === 'mail' && (
+    <>
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </>
+  )}
+  {name === 'map-pin' && (
+    <>
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </>
+  )}
+  {name === 'check-circle' && (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  )}
+  {name === 'instagram' && (
+    <>
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </>
+  )}
+  {name === 'linkedin' && (
+    <>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </>
+  )}
+</svg>
