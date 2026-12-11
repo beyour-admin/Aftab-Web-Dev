@@ -21,7 +21,7 @@ const currentPath = Astro.url.pathname;
     <!-- Desktop Navigation -->
     <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
       {NAV_LINKS.map((link) => {
-        const isProjects = link.href === '/projects' && currentPath.startsWith('/projects');
+        const isProjects = link.href === '/portfolio' && currentPath.startsWith('/portfolio');
         const isContact = link.href === '/#contact';
         return (
           <a
@@ -63,7 +63,7 @@ const currentPath = Astro.url.pathname;
   >
     <div class="flex flex-col gap-3">
       {NAV_LINKS.map((link) => {
-        const isProjects = link.href === '/projects' && currentPath.startsWith('/projects');
+        const isProjects = link.href === '/portfolio' && currentPath.startsWith('/portfolio');
         const isContact = link.href === '/#contact';
         return (
           <a
