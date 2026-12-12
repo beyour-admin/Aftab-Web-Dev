@@ -15,7 +15,8 @@ const pricingConfig = {
   homepageBasePrice: PHASE1_CONFIG.homepageBaseMultiplier * WEB_FACTOR,
   homepageDesignRevPrice: PHASE1_CONFIG.designRevisionMultiplier * WEB_FACTOR,
   homepageDevRevPrice: PHASE1_CONFIG.devRevisionMultiplier * WEB_FACTOR,
-  additionalPagePrice: PHASE2_CONFIG.additionalPageMultiplier * WEB_FACTOR,
+  additionalMajorPagePrice: PHASE2_CONFIG.additionalMajorPageMultiplier * WEB_FACTOR,
+  additionalMinorPagePrice: PHASE2_CONFIG.additionalMinorPageMultiplier * WEB_FACTOR,
   additionalDesignRevPrice: PHASE2_CONFIG.additionalDesignRevMultiplier * WEB_FACTOR,
   phase2DevRevPrice: PHASE2_CONFIG.devRevisionMultiplier * WEB_FACTOR,
   mobileHomepageCharge: MOBILE_OPT_CONFIG.homepageMultiplier * WEB_FACTOR,
@@ -210,26 +211,26 @@ const pricingConfig = {
           </div>
 
           <div class="mt-6 space-y-4 border-t border-slate-300/80 pt-5">
-            <!-- Additional Pages -->
+            <!-- Additional Major Page -->
             <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
               <div>
-                <div class="text-sm font-semibold text-slate-900">Additional Pages</div>
+                <div class="text-sm font-semibold text-slate-900">Additional Major Page</div>
                 <div class="text-xs text-slate-500">
-                  {formatINR(pricingConfig.additionalPagePrice)} per extra custom page
+                  {formatINR(pricingConfig.additionalMajorPagePrice)} per page
                 </div>
               </div>
               <div class="flex items-center gap-2">
                 <button
                   type="button"
-                  data-step-target="additional-pages"
+                  data-step-target="additional-major-pages"
                   data-step-delta="-1"
-                  aria-label="Decrease additional pages"
+                  aria-label="Decrease additional major pages"
                   class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
                 >
                   &minus;
                 </button>
                 <input
-                  id="additional-pages"
+                  id="additional-major-pages"
                   type="number"
                   min="0"
                   max="50"
@@ -238,9 +239,47 @@ const pricingConfig = {
                 />
                 <button
                   type="button"
-                  data-step-target="additional-pages"
+                  data-step-target="additional-major-pages"
                   data-step-delta="1"
-                  aria-label="Increase additional pages"
+                  aria-label="Increase additional major pages"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Additional Minor Page -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">Additional Minor Page</div>
+                <div class="text-xs text-slate-500">
+                  {formatINR(pricingConfig.additionalMinorPagePrice)} per page
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-target="additional-minor-pages"
+                  data-step-delta="-1"
+                  aria-label="Decrease additional minor pages"
+                  class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <input
+                  id="additional-minor-pages"
+                  type="number"
+                  min="0"
+                  max="50"
+                  value="0"
+                  class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-step-target="additional-minor-pages"
+                  data-step-delta="1"
+                  aria-label="Increase additional minor pages"
                   class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
                 >
                   +
@@ -498,7 +537,8 @@ const pricingConfig = {
     homepageBasePrice: number;
     homepageDesignRevPrice: number;
     homepageDevRevPrice: number;
-    additionalPagePrice: number;
+    additionalMajorPagePrice: number;
+    additionalMinorPagePrice: number;
     additionalDesignRevPrice: number;
     phase2DevRevPrice: number;
     mobileHomepageCharge: number;
@@ -513,7 +553,8 @@ const pricingConfig = {
   const hpDevRevs = document.getElementById('hp-dev-revs') as HTMLInputElement | null;
 
   const pageCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.page-checkbox'));
-  const additionalPagesInput = document.getElementById('additional-pages') as HTMLInputElement | null;
+  const additionalMajorPagesInput = document.getElementById('additional-major-pages') as HTMLInputElement | null;
+  const additionalMinorPagesInput = document.getElementById('additional-minor-pages') as HTMLInputElement | null;
   const p2DesignRevs = document.getElementById('p2-design-revs') as HTMLInputElement | null;
   const p2DevRevs = document.getElementById('p2-dev-revs') as HTMLInputElement | null;
 
@@ -565,14 +606,17 @@ const pricingConfig = {
       }
     });
 
-    const additionalPageCount = clampInt(additionalPagesInput, 0, 50);
+    const additionalMajorCount = clampInt(additionalMajorPagesInput, 0, 50);
+    const additionalMinorCount = clampInt(additionalMinorPagesInput, 0, 50);
+    const additionalPageCount = additionalMajorCount + additionalMinorCount;
     const phase2PageCount = selectedPageCount + additionalPageCount;
     const p2DesignRevCount = clampInt(p2DesignRevs, 0, 20);
     const p2DevRevCount = clampInt(p2DevRevs, 0, 20);
 
     const phase2Total =
       selectedPagesPrice +
-      additionalPageCount * pricing.additionalPagePrice +
+      additionalMajorCount * pricing.additionalMajorPagePrice +
+      additionalMinorCount * pricing.additionalMinorPagePrice +
       phase2PageCount * p2DesignRevCount * pricing.additionalDesignRevPrice +
       phase2PageCount * p2DevRevCount * pricing.phase2DevRevPrice;
 
@@ -622,7 +666,7 @@ const pricingConfig = {
     });
   });
 
-  [homepageEnabled, hpDesignRevs, hpDevRevs, additionalPagesInput, p2DesignRevs, p2DevRevs].forEach(
+  [homepageEnabled, hpDesignRevs, hpDevRevs, additionalMajorPagesInput, additionalMinorPagesInput, p2DesignRevs, p2DevRevs].forEach(
     (el) => el?.addEventListener('change', calculate)
   );
   document.querySelectorAll('.calc-number').forEach((el) => {
@@ -661,7 +705,8 @@ const pricingConfig = {
     if (homepageEnabled) homepageEnabled.checked = true;
     if (hpDesignRevs) hpDesignRevs.value = '0';
     if (hpDevRevs) hpDevRevs.value = '0';
-    if (additionalPagesInput) additionalPagesInput.value = '0';
+    if (additionalMajorPagesInput) additionalMajorPagesInput.value = '0';
+    if (additionalMinorPagesInput) additionalMinorPagesInput.value = '0';
     if (p2DesignRevs) p2DesignRevs.value = '0';
     if (p2DevRevs) p2DevRevs.value = '0';
     pageCheckboxes.forEach((cb) => (cb.checked = false));

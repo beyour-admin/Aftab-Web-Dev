@@ -12,14 +12,14 @@ export interface CalculatorOption {
 }
 
 export const PHASE1_CONFIG = {
-  homepageBaseMultiplier: 4.5, // ₹4,500 at WEB_FACTOR = 1000
+  homepageBaseMultiplier: 3.5, // ₹3,500 at WEB_FACTOR = 1000
   designRevisionMultiplier: 1.5, // ₹1,500 per optional design revision
   devRevisionMultiplier: 3, // ₹3,000 per optional development revision
 };
 
 export const PAGE_OPTIONS: CalculatorOption[] = [
-  { id: 'page-about', label: 'About Page', multiplier: 3 },
-  { id: 'page-services', label: 'Services Page', multiplier: 3 },
+  { id: 'page-about', label: 'About Page', multiplier: 2.5 },
+  { id: 'page-services', label: 'Services Page', multiplier: 2.5 },
   { id: 'page-contact', label: 'Contact Page', multiplier: 1.5 },
   { id: 'page-terms', label: 'Terms & Policy Page', multiplier: 1.5 },
   { id: 'page-blog-archive', label: 'Blog Archive Page', multiplier: 1.5 },
@@ -31,7 +31,8 @@ export const PAGE_OPTIONS: CalculatorOption[] = [
 ];
 
 export const PHASE2_CONFIG = {
-  additionalPageMultiplier: 3, // ₹3,000 per additional page
+  additionalMajorPageMultiplier: 2, // ₹2,000 per additional major page
+  additionalMinorPageMultiplier: 1, // ₹1,000 per additional minor page
   additionalDesignRevMultiplier: 1, // ₹1,000 per page per design revision
   devRevisionMultiplier: 2, // ₹2,000 per page per development revision
 };
