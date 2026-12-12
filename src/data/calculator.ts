@@ -33,8 +33,8 @@ export const PAGE_OPTIONS: CalculatorOption[] = [
 export const PHASE2_CONFIG = {
   additionalMajorPageMultiplier: 2, // ₹2,000 per additional major page
   additionalMinorPageMultiplier: 1, // ₹1,000 per additional minor page
-  additionalDesignRevMultiplier: 1, // ₹1,000 per page per design revision
-  devRevisionMultiplier: 2, // ₹2,000 per page per development revision
+  additionalDesignRevMultiplier: 0.5, // ₹500 per page per design revision
+  devRevisionMultiplier: 1.5, // ₹1,500 per page per development revision
 };
 
 export const FUNCTIONALITY_OPTIONS: CalculatorOption[] = [
