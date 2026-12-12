@@ -21,7 +21,7 @@ export const PAGE_OPTIONS: CalculatorOption[] = [
   { id: 'page-about', label: 'About Page', multiplier: 2.5 },
   { id: 'page-services', label: 'Services Page', multiplier: 2.5 },
   { id: 'page-contact', label: 'Contact Page', multiplier: 1.5 },
-  { id: 'page-terms', label: 'Terms & Policy Page', multiplier: 0.5 },
+  { id: 'page-terms', label: 'Terms & Policy Pages', multiplier: 0.5 },
   { id: 'page-blog-archive', label: 'Blog Archive Page', multiplier: 1.5 },
   { id: 'page-single-post', label: 'Single Post Page', multiplier: 1.5 },
   { id: 'page-products-archive', label: 'Products Archive Page', multiplier: 1.5 },
