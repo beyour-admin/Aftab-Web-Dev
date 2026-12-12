@@ -14,7 +14,7 @@ export interface CalculatorOption {
 export const PHASE1_CONFIG = {
   homepageBaseMultiplier: 3.5, // ₹3,500 at WEB_FACTOR = 1000
   designRevisionMultiplier: 1.5, // ₹1,500 per optional design revision
-  devRevisionMultiplier: 3, // ₹3,000 per optional development revision
+  devRevisionMultiplier: 2.5, // ₹2,500 per optional development revision
 };
 
 export const PAGE_OPTIONS: CalculatorOption[] = [
