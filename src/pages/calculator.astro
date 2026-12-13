@@ -21,6 +21,7 @@ const pricingConfig = {
   phase2DevRevPrice: PHASE2_CONFIG.devRevisionMultiplier * WEB_FACTOR,
   mobileHomepageCharge: MOBILE_OPT_CONFIG.homepageMultiplier * WEB_FACTOR,
   mobilePerPageCharge: MOBILE_OPT_CONFIG.perPageMultiplier * WEB_FACTOR,
+  mobileRevisionPrice: MOBILE_OPT_CONFIG.revisionMultiplier * WEB_FACTOR,
 };
 ---
 
@@ -425,6 +426,46 @@ const pricingConfig = {
               </span>
             </div>
           </div>
+
+          <!-- Mobile Revisions (Optional) -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-300 px-4 py-3.5">
+            <div>
+              <div class="text-sm font-semibold text-slate-900">
+                Mobile Revisions <span class="text-xs font-normal text-slate-500">(Optional)</span>
+              </div>
+              <div class="text-xs text-slate-500">
+                {formatINR(pricingConfig.mobileRevisionPrice)} &times; <span id="mobile-rev-pages">1</span> pages &times; revisions
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-step-target="mobile-revs"
+                data-step-delta="-1"
+                aria-label="Decrease mobile revisions"
+                class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+              >
+                &minus;
+              </button>
+              <input
+                id="mobile-revs"
+                type="number"
+                min="0"
+                max="20"
+                value="0"
+                class="calc-number w-14 rounded-lg border border-slate-400 bg-slate-50 py-1 text-center text-sm font-semibold text-slate-900 focus:border-brand focus:outline-none"
+              />
+              <button
+                type="button"
+                data-step-target="mobile-revs"
+                data-step-delta="1"
+                aria-label="Increase mobile revisions"
+                class="step-btn flex h-8 w-8 items-center justify-center rounded-lg border border-slate-400 bg-white text-sm font-bold text-slate-700 transition-colors hover:border-[#0f172b] hover:bg-[#0f172b] hover:text-white cursor-pointer"
+              >
+                +
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -543,6 +584,7 @@ const pricingConfig = {
     phase2DevRevPrice: number;
     mobileHomepageCharge: number;
     mobilePerPageCharge: number;
+    mobileRevisionPrice: number;
   }
 
   const root = document.getElementById('calc-root');
@@ -559,6 +601,7 @@ const pricingConfig = {
   const p2DevRevs = document.getElementById('p2-dev-revs') as HTMLInputElement | null;
 
   const fnCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.fn-checkbox'));
+  const mobileRevs = document.getElementById('mobile-revs') as HTMLInputElement | null;
 
   const summaryPagesBadge = document.getElementById('summary-pages-badge');
   const summaryPhase1 = document.getElementById('summary-phase1');
@@ -570,6 +613,7 @@ const pricingConfig = {
   const p2RevPages = document.getElementById('p2-rev-pages');
   const p2DevRevPages = document.getElementById('p2-dev-rev-pages');
   const autoMobileInline = document.getElementById('auto-mobile-inline');
+  const mobileRevPages = document.getElementById('mobile-rev-pages');
 
   const copyBtn = document.getElementById('copy-estimate-btn');
   const resetBtn = document.getElementById('reset-calc-btn');
@@ -631,8 +675,10 @@ const pricingConfig = {
     const mobileCharge =
       (hasHomepage ? pricing.mobileHomepageCharge : 0) +
       phase2PageCount * pricing.mobilePerPageCharge;
+    const mobileRevCount = clampInt(mobileRevs, 0, 20);
+    const mobileRevCharge = totalPages * mobileRevCount * pricing.mobileRevisionPrice;
 
-    const phase3Total = functionalitiesTotal + mobileCharge;
+    const phase3Total = functionalitiesTotal + mobileCharge + mobileRevCharge;
     const grandTotal = phase1Total + phase2Total + phase3Total;
 
     if (summaryPagesBadge) {
@@ -641,6 +687,7 @@ const pricingConfig = {
     if (autoPageCount) autoPageCount.textContent = String(totalPages);
     if (p2RevPages) p2RevPages.textContent = String(phase2PageCount);
     if (p2DevRevPages) p2DevRevPages.textContent = String(phase2PageCount);
+    if (mobileRevPages) mobileRevPages.textContent = String(totalPages);
     if (autoMobileInline) autoMobileInline.textContent = formatINR(mobileCharge);
 
     if (summaryPhase1) summaryPhase1.textContent = formatINR(phase1Total);
@@ -666,7 +713,7 @@ const pricingConfig = {
     });
   });
 
-  [homepageEnabled, hpDesignRevs, hpDevRevs, additionalMajorPagesInput, additionalMinorPagesInput, p2DesignRevs, p2DevRevs].forEach(
+  [homepageEnabled, hpDesignRevs, hpDevRevs, additionalMajorPagesInput, additionalMinorPagesInput, p2DesignRevs, p2DevRevs, mobileRevs].forEach(
     (el) => el?.addEventListener('change', calculate)
   );
   document.querySelectorAll('.calc-number').forEach((el) => {
@@ -708,7 +755,8 @@ const pricingConfig = {
     if (additionalMajorPagesInput) additionalMajorPagesInput.value = '0';
     if (additionalMinorPagesInput) additionalMinorPagesInput.value = '0';
     if (p2DesignRevs) p2DesignRevs.value = '0';
-    if (p2DevRevs) p2DevRevs.value = '0';
+    if (p2DevRevRevs) p2DevRevs.value = '0';
+    if (mobileRevs) mobileRevs.value = '0';
     pageCheckboxes.forEach((cb) => (cb.checked = false));
     fnCheckboxes.forEach((cb) => (cb.checked = false));
     calculate();

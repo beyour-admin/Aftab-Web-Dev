@@ -48,6 +48,7 @@ export const FUNCTIONALITY_OPTIONS: CalculatorOption[] = [
 export const MOBILE_OPT_CONFIG = {
   homepageMultiplier: 1.5, // 1.5× WEB_FACTOR (₹1,500) for Homepage
   perPageMultiplier: 1, // 1× WEB_FACTOR (₹1,000) per other page
+  revisionMultiplier: 0.5, // 0.5× WEB_FACTOR (₹500) per page per mobile revision
 };
 
 export function formatINR(amount: number): string {
